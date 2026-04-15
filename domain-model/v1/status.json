@@ -1,0 +1,6 @@
+{
+  "status": "approved",
+  "approvedAt": "2025-01-13T17:20:00Z",
+  "approvedBy": "Marcus Reid",
+  "reviewNotes": "Approved. Promotions aggregate correctly placed inside Order context. Notification context is purely event-driven — no inbound API. Payment ACL pattern confirmed."
+}

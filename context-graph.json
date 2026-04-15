@@ -19,8 +19,8 @@
       "derivedFrom": null,
       "supersededBy": "req-v2",
       "artifacts": {
-        "prompt": ".sep/requirements/v1/prompt.md",
-        "spec": ".sep/requirements/v1/spec.json"
+        "prompt": "requirements/v1/prompt.md",
+        "spec": "requirements/v1/spec.json"
       },
       "agentContext": "REQUIREMENTS v1 (superseded by v2)\nCore store: product catalog (staff-managed), customer accounts, shopping cart, checkout with Stripe/PayPal, order lifecycle (pending→confirmed→shipped→delivered→completed), transactional email notifications, staff refunds.\nKey entities: Product, SKU, Category, Cart, Order, Payment, Customer, Staff.\nOut of scope: multi-currency, subscriptions, B2B, reviews, mobile app."
     },
@@ -51,8 +51,8 @@
       "derivedFrom": "req-v1",
       "supersededBy": null,
       "artifacts": {
-        "prompt": ".sep/requirements/v2/prompt.md",
-        "spec": ".sep/requirements/v2/spec.json"
+        "prompt": "requirements/v2/prompt.md",
+        "spec": "requirements/v2/spec.json"
       },
       "agentContext": "REQUIREMENTS v2 (APPROVED — current)\n9 requirements across: Product Catalog, Customer Accounts, Shopping Cart, Guest Checkout, Order Processing, Payment Integration (Stripe+PayPal), Promotions & Coupons, Wishlist, Email Notifications.\nKey entities: Product, SKU, Category, Cart, Order, Payment, Customer, Coupon, Promotion, Wishlist.\nKey decisions: guest checkout is must-have; coupon stacking not in scope; single currency USD; tax engine deferred to v2.\nOut of scope: multi-currency, subscriptions, B2B, product reviews, mobile app, coupon stacking."
     },
@@ -89,8 +89,8 @@
       "derivedFrom": "req-v2",
       "supersededBy": null,
       "artifacts": {
-        "prompt": ".sep/domain-model/v1/prompt.md",
-        "model": ".sep/domain-model/v1/model.json"
+        "prompt": "domain-model/v1/prompt.md",
+        "model": "domain-model/v1/model.json"
       },
       "agentContext": "DOMAIN MODEL v1 (APPROVED)\n5 bounded contexts:\n• Catalog (CORE): Product aggregate — SKU, inventory, images. Events: ProductPublished, ProductArchived, StockUpdated, LowStockReached.\n• Order (CORE): Cart aggregate (LineItem, Coupon), Order aggregate (full lifecycle), Promotion aggregate (coupon rules). Key events: OrderPlaced, OrderConfirmed, OrderShipped, OrderDelivered, OrderCancelled, RefundIssued, CouponRedeemed.\n• Payment (SUPPORTING): Payment aggregate with ACL adapters for Stripe/PayPal. Events: PaymentCaptured, PaymentFailed, RefundProcessed.\n• Notification (GENERIC): Purely event-driven — no inbound API. Consumes order and catalog events.\n• Identity (GENERIC): Open-host auth service. Customer registration, OAuth, profile, wishlist.\nContext map: Catalog→Order (open-host), Identity→Order (open-host), Order→Payment (published-language), Order→Notification (published-language), Payment→Order (ACL), Catalog→Notification (published-language)."
     },
@@ -121,8 +121,8 @@
       "derivedFrom": "ddd-v1",
       "supersededBy": null,
       "artifacts": {
-        "prompt": ".sep/architecture/v1/prompt.md",
-        "architecture": ".sep/architecture/v1/architecture.json"
+        "prompt": "architecture/v1/prompt.md",
+        "architecture": "architecture/v1/architecture.json"
       },
       "agentContext": "ARCHITECTURE v1 (IN REVIEW)\n6 cells:\n• catalog-cell: catalog-service (Go, REST public), search-service (Go, REST public), catalog-indexer (event-handler). Public APIs: /api/v1/products, /api/v1/search. Org-internal: /api/v1/inventory (mTLS).\n• order-cell: order-service (TS, REST public), cart-service (TS, REST public), promotion-service (TS, org-internal). Public APIs: /api/v1/orders, /api/v1/cart.\n• payment-cell: payment-service (Go, org-internal mTLS), stripe-adapter (TS, api-proxy), paypal-adapter (TS, api-proxy).\n• notification-cell: notification-service (TS, event-handler only), template-service (TS, cell-internal).\n• identity-cell: identity-service (TS, REST public /api/v1/auth), profile-service (TS, org-internal).\n• storefront-cell: storefront-web (React SPA), storefront-bff (TS, GraphQL cell-internal).\nAsync events (OC event broker): Order→Payment (OrderPlaced), Order→Notification (order lifecycle), Catalog→Notification (LowStockReached)."
     }

@@ -1,0 +1,20 @@
+apiVersion: core.choreo.dev/v1
+kind: Component
+metadata:
+  name: paypal-adapter
+  annotations:
+    sep.platform/cell: payment-cell
+    sep.platform/pattern: anti-corruption-layer
+spec:
+  type: Service
+  displayName: PayPal Adapter
+  description: ACL translating domain payment commands to PayPal API calls.
+  build:
+    preset: NodeJS
+    context: cells/payment-cell/paypal-adapter
+  endpoints:
+    - name: paypal-internal
+      port: 8080
+      type: REST
+      networkVisibility: Cell
+      context: /internal/paypal

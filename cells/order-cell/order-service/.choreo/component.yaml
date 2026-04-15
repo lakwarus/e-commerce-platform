@@ -1,0 +1,28 @@
+apiVersion: core.choreo.dev/v1
+kind: Component
+metadata:
+  name: order-service
+  annotations:
+    sep.platform/cell: order-cell
+    sep.platform/bounded-context: bc-order
+    sep.platform/aggregate: agg-order
+spec:
+  type: Service
+  displayName: Order Service
+  description: Order creation, state machine, and fulfillment tracking.
+  build:
+    preset: NodeJS
+    context: cells/order-cell/order-service
+  endpoints:
+    - name: orders-api
+      port: 8080
+      type: REST
+      networkVisibility: Public
+      context: /api/v1/orders
+  dependencies:
+    - componentRef: catalog-service
+      envVarName: CATALOG_SERVICE_URL
+    - componentRef: payment-service
+      envVarName: PAYMENT_SERVICE_URL
+    - componentRef: promotion-service
+      envVarName: PROMOTION_SERVICE_URL

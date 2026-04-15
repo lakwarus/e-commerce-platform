@@ -1,0 +1,20 @@
+apiVersion: core.choreo.dev/v1
+kind: Component
+metadata:
+  name: search-service
+  annotations:
+    sep.platform/cell: catalog-cell
+    sep.platform/bounded-context: bc-catalog
+spec:
+  type: Service
+  displayName: Search Service
+  description: Full-text and faceted product search backed by Elasticsearch.
+  build:
+    preset: Go
+    context: cells/catalog-cell/search-service
+  endpoints:
+    - name: search-api
+      port: 8080
+      type: REST
+      networkVisibility: Public
+      context: /api/v1/search

@@ -1,0 +1,25 @@
+apiVersion: core.choreo.dev/v1
+kind: Component
+metadata:
+  name: notification-service
+  annotations:
+    sep.platform/cell: notification-cell
+    sep.platform/bounded-context: bc-notification
+spec:
+  type: Service
+  displayName: Notification Service
+  description: Consumes domain events and dispatches emails via SendGrid.
+  build:
+    preset: NodeJS
+    context: cells/notification-cell/notification-service
+  triggers:
+    - type: event
+      topic: order.confirmed
+    - type: event
+      topic: order.shipped
+    - type: event
+      topic: order.delivered
+    - type: event
+      topic: order.refund.issued
+    - type: event
+      topic: catalog.low-stock.reached

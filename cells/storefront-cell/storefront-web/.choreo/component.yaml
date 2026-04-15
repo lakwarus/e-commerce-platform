@@ -1,0 +1,20 @@
+apiVersion: core.choreo.dev/v1
+kind: Component
+metadata:
+  name: storefront-web
+  annotations:
+    sep.platform/cell: storefront-cell
+spec:
+  type: WebApplication
+  displayName: Storefront Web App
+  description: React SPA — product browsing, cart, checkout (registered + guest), order tracking.
+  build:
+    preset: React
+    context: cells/storefront-cell/storefront-web
+    buildCommand: npm run build
+    outputDirectory: dist
+  endpoints:
+    - name: web
+      port: 3000
+      type: REST
+      networkVisibility: Public

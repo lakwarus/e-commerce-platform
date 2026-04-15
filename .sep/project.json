@@ -1,0 +1,16 @@
+{
+  "projectId": "proj-ecommerce-001",
+  "name": "E-Commerce Platform",
+  "description": "A modern e-commerce platform with catalog management, order processing, payment integration, and promotional capabilities.",
+  "repoUrl": "https://github.com/lakwarus/e-commerce-platform",
+  "ocProjectName": "ecommerce-platform",
+  "currentStage": "architecture",
+  "createdAt": "2025-01-10T08:00:00Z",
+  "updatedAt": "2025-01-15T14:30:00Z",
+  "team": {
+    "businessOwner": "Sarah Chen",
+    "domainExpert": "Marcus Reid",
+    "architect": "Priya Nair",
+    "leadDev": "Alex Tran"
+  }
+}

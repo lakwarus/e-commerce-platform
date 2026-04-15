@@ -1,0 +1,14 @@
+{
+  "contextNodeId": "req-v1",
+  "version": 1,
+  "status": "superseded",
+  "supersededBy": "req-v2",
+  "createdAt": "2025-01-10T09:23:00Z",
+  "approvedAt": "2025-01-10T14:05:00Z",
+  "persona": "business-user",
+  "personaName": "Sarah Chen",
+  "model": "claude-sonnet-4-6",
+  "promptTokens": 312,
+  "completionTokens": 1840,
+  "cacheHit": false
+}

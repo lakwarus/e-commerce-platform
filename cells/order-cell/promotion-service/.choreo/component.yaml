@@ -1,0 +1,21 @@
+apiVersion: core.choreo.dev/v1
+kind: Component
+metadata:
+  name: promotion-service
+  annotations:
+    sep.platform/cell: order-cell
+    sep.platform/bounded-context: bc-order
+    sep.platform/aggregate: agg-promotion
+spec:
+  type: Service
+  displayName: Promotion Service
+  description: Manages coupon codes and discount rules. Validates coupons at checkout.
+  build:
+    preset: NodeJS
+    context: cells/order-cell/promotion-service
+  endpoints:
+    - name: promotions-api
+      port: 8080
+      type: REST
+      networkVisibility: Organization
+      context: /api/v1/promotions

@@ -1,0 +1,26 @@
+apiVersion: core.choreo.dev/v1
+kind: Component
+metadata:
+  name: catalog-service
+  annotations:
+    sep.platform/cell: catalog-cell
+    sep.platform/bounded-context: bc-catalog
+    sep.platform/aggregate: agg-product
+spec:
+  type: Service
+  displayName: Catalog Service
+  description: Core CRUD service for products, categories, and SKUs.
+  build:
+    preset: Go
+    context: cells/catalog-cell/catalog-service
+  endpoints:
+    - name: products-api
+      port: 8080
+      type: REST
+      networkVisibility: Public
+      context: /api/v1/products
+    - name: inventory-api
+      port: 8081
+      type: REST
+      networkVisibility: Organization
+      context: /api/v1/inventory

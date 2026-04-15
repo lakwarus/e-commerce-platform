@@ -1,0 +1,20 @@
+apiVersion: core.choreo.dev/v1
+kind: Component
+metadata:
+  name: identity-service
+  annotations:
+    sep.platform/cell: identity-cell
+    sep.platform/bounded-context: bc-identity
+spec:
+  type: Service
+  displayName: Identity Service
+  description: Customer registration, authentication (email+password, Google OAuth), JWT issuance.
+  build:
+    preset: NodeJS
+    context: cells/identity-cell/identity-service
+  endpoints:
+    - name: auth-api
+      port: 8080
+      type: REST
+      networkVisibility: Public
+      context: /api/v1/auth

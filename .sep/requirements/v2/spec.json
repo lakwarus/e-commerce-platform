@@ -1,0 +1,151 @@
+{
+  "projectId": "proj-ecommerce-001",
+  "summary": "Build an online store supporting product browsing, cart management, checkout (registered or guest), and payment via Stripe/PayPal. Includes a promotions engine for coupon codes, wishlist for registered users, and transactional email notifications. Staff manage catalog, orders, and refunds.",
+  "requirements": [
+    {
+      "id": "req-001",
+      "title": "Product Catalog Management",
+      "description": "Staff must be able to manage a catalog of products with categories, pricing, images, and SKU-level inventory. Low-stock alerts notify staff when inventory falls below a configurable threshold.",
+      "acceptanceCriteria": [
+        "Products can be created, updated, and archived (soft-deleted)",
+        "Each product belongs to at least one category",
+        "Inventory is tracked per SKU; configurable low-stock threshold triggers a staff notification",
+        "Product images can be uploaded and associated with a product",
+        "Product search returns results within 500ms for catalogs up to 100,000 SKUs"
+      ],
+      "priority": "must-have",
+      "tags": ["catalog", "inventory", "staff"]
+    },
+    {
+      "id": "req-002",
+      "title": "Customer Accounts",
+      "description": "Customers can register, log in, and maintain an account that stores their order history, saved addresses, payment methods, and wishlist.",
+      "acceptanceCriteria": [
+        "Customers can register with email + password or via Google OAuth",
+        "Password reset flow via email link",
+        "Order history and wishlist visible in account dashboard",
+        "Saved shipping addresses (up to 5 per account)",
+        "Saved payment methods stored via Stripe Customer (no raw card data stored)"
+      ],
+      "priority": "must-have",
+      "tags": ["customer", "auth", "account"]
+    },
+    {
+      "id": "req-003",
+      "title": "Shopping Cart",
+      "description": "Customers (registered or guest) can build a cart. Registered users' carts persist across sessions. Coupon codes can be applied in cart.",
+      "acceptanceCriteria": [
+        "Items can be added from product listing and detail pages",
+        "Quantity can be updated or items removed from cart",
+        "Cart totals update in real time including tax estimate and applied discount",
+        "Cart persists for logged-in users; guest carts are session-scoped",
+        "Out-of-stock items are flagged in cart before checkout",
+        "A single coupon code can be applied per cart; invalid/expired codes show a clear error"
+      ],
+      "priority": "must-have",
+      "tags": ["cart", "customer", "promotions"]
+    },
+    {
+      "id": "req-004",
+      "title": "Guest Checkout",
+      "description": "Customers can complete a purchase without creating an account. An email address is collected for order confirmation.",
+      "acceptanceCriteria": [
+        "Checkout flow accessible without login",
+        "Guest email collected and validated before payment",
+        "Order confirmation email sent to guest email",
+        "Guest is offered account creation after order completion",
+        "Guest orders are not visible in any account dashboard"
+      ],
+      "priority": "must-have",
+      "tags": ["checkout", "guest"]
+    },
+    {
+      "id": "req-005",
+      "title": "Order Processing",
+      "description": "Customers place orders and the system manages the full lifecycle. Staff can manage orders and fulfillment.",
+      "acceptanceCriteria": [
+        "Order state machine: pending → confirmed → shipped → delivered → completed",
+        "Order cancellation supported while in pending or confirmed state",
+        "Staff can update tracking numbers and fulfillment status",
+        "Order confirmations sent immediately on placement",
+        "Customers can view order status and tracking link in their account or via order lookup by email + order ID"
+      ],
+      "priority": "must-have",
+      "tags": ["orders", "fulfillment", "staff"]
+    },
+    {
+      "id": "req-006",
+      "title": "Payment Integration",
+      "description": "Support Stripe (card) and PayPal at checkout. Staff can issue full or partial refunds.",
+      "acceptanceCriteria": [
+        "Stripe and PayPal payment options at checkout",
+        "Failed payments show a user-friendly error and allow retry",
+        "Refunds can be issued by staff: full or partial",
+        "Payment receipts emailed to customer on successful charge",
+        "PCI compliance maintained — no raw card data stored"
+      ],
+      "priority": "must-have",
+      "tags": ["payments", "stripe", "paypal", "refunds"]
+    },
+    {
+      "id": "req-007",
+      "title": "Promotions and Coupon Codes",
+      "description": "Marketing staff can create coupon codes for percentage or fixed-amount discounts. Codes can have expiry dates and usage limits.",
+      "acceptanceCriteria": [
+        "Coupon codes support: % off or fixed $ off order total",
+        "Optional: expiry date (codes rejected after expiry)",
+        "Optional: maximum total redemptions limit",
+        "Optional: minimum order value requirement",
+        "Customers apply a coupon code in the cart; one code per order",
+        "Invalid, expired, or exhausted codes show a clear error message",
+        "Staff can view redemption counts per coupon in the admin panel"
+      ],
+      "priority": "must-have",
+      "tags": ["promotions", "coupons", "marketing"]
+    },
+    {
+      "id": "req-008",
+      "title": "Wishlist",
+      "description": "Registered customers can save products to a wishlist accessible from their account dashboard.",
+      "acceptanceCriteria": [
+        "Products can be added to / removed from wishlist from product pages",
+        "Wishlist is visible in the account dashboard",
+        "Items in wishlist show current price and stock status",
+        "Wishlist items can be moved to cart in one click",
+        "Maximum 100 items per wishlist"
+      ],
+      "priority": "should-have",
+      "tags": ["wishlist", "customer"]
+    },
+    {
+      "id": "req-009",
+      "title": "Email Notifications",
+      "description": "Transactional emails sent to customers on key order events and to staff on operational alerts.",
+      "acceptanceCriteria": [
+        "Emails sent on: order confirmed, order shipped (with tracking link), order delivered, refund processed",
+        "Low-stock alert email sent to configured staff addresses when SKU drops below threshold",
+        "Email templates are editable by staff without a code deployment",
+        "Unsubscribe supported for marketing emails; transactional emails are mandatory"
+      ],
+      "priority": "must-have",
+      "tags": ["notifications", "email"]
+    }
+  ],
+  "assumptions": [
+    "Single currency (USD) and single language (English) for v1",
+    "Physical store / POS integration is not in scope",
+    "Fulfillment is handled by an external logistics partner; the platform only tracks status",
+    "Tax calculation uses a simple percentage rate per region; a full tax engine is deferred to v2",
+    "Coupon stacking (applying multiple codes) is not supported in v1"
+  ],
+  "outOfScope": [
+    "Multi-currency / internationalisation",
+    "Subscription / recurring billing",
+    "B2B bulk ordering and invoicing",
+    "Product reviews and ratings",
+    "Loyalty / points programme",
+    "Mobile native app (web only for v1)",
+    "Coupon stacking"
+  ],
+  "rawInput": "The v1 spec looks good. A few additions: Promotions system — marketing should be able to create coupon codes with percentage or fixed $ off, expiry dates, and usage limits. Customers apply at checkout. Guest checkout — no account required, collect email for confirmation. Wishlist — save products to purchase later, visible in account dashboard."
+}

@@ -1,0 +1,141 @@
+{
+  "projectId": "proj-ecommerce-001",
+  "projectName": "E-Commerce Platform",
+  "repoUrl": "https://github.com/lakwarus/e-commerce-platform",
+  "createdAt": "2025-01-10T08:00:00Z",
+  "updatedAt": "2025-01-14T10:30:00Z",
+  "nodes": [
+    {
+      "id": "req-v1",
+      "type": "requirements",
+      "version": 1,
+      "status": "superseded",
+      "timestamp": "2025-01-10T09:23:00Z",
+      "persona": "business-user",
+      "summary": "Initial requirements for an online store: product catalog management, customer accounts, shopping cart, order lifecycle, Stripe/PayPal payments, and transactional email notifications.",
+      "keyEntities": ["Product", "SKU", "Category", "Cart", "Order", "Payment", "Customer", "Staff"],
+      "keyDecisions": [],
+      "outOfScope": ["Multi-currency", "Subscription billing", "B2B ordering", "Product reviews", "Mobile app"],
+      "derivedFrom": null,
+      "supersededBy": "req-v2",
+      "artifacts": {
+        "prompt": ".sep/requirements/v1/prompt.md",
+        "spec": ".sep/requirements/v1/spec.json"
+      },
+      "agentContext": "REQUIREMENTS v1 (superseded by v2)\nCore store: product catalog (staff-managed), customer accounts, shopping cart, checkout with Stripe/PayPal, order lifecycle (pending→confirmed→shipped→delivered→completed), transactional email notifications, staff refunds.\nKey entities: Product, SKU, Category, Cart, Order, Payment, Customer, Staff.\nOut of scope: multi-currency, subscriptions, B2B, reviews, mobile app."
+    },
+    {
+      "id": "req-v2",
+      "type": "requirements",
+      "version": 2,
+      "status": "approved",
+      "timestamp": "2025-01-12T10:11:00Z",
+      "persona": "business-user",
+      "summary": "Extends v1 with: (1) Promotions engine — coupon codes with percentage/fixed discounts, expiry dates, and redemption limits. (2) Guest checkout — purchase without registration. (3) Wishlist — saved products in account dashboard.",
+      "keyEntities": ["Product", "SKU", "Category", "Cart", "Order", "Payment", "Customer", "Staff", "Coupon", "Promotion", "Wishlist", "GuestCheckout"],
+      "keyDecisions": [
+        {
+          "decision": "Guest checkout is a must-have for v1",
+          "rationale": "Customer survey showed account requirement caused cart abandonment",
+          "madeBy": "business-user",
+          "affectedArtifacts": ["ddd-v1", "arch-v1"]
+        },
+        {
+          "decision": "Coupon stacking not supported in v1",
+          "rationale": "Simplicity — one discount per order",
+          "madeBy": "business-user",
+          "affectedArtifacts": ["ddd-v1"]
+        }
+      ],
+      "outOfScope": ["Multi-currency", "Subscription billing", "B2B ordering", "Product reviews", "Mobile app", "Coupon stacking"],
+      "derivedFrom": "req-v1",
+      "supersededBy": null,
+      "artifacts": {
+        "prompt": ".sep/requirements/v2/prompt.md",
+        "spec": ".sep/requirements/v2/spec.json"
+      },
+      "agentContext": "REQUIREMENTS v2 (APPROVED — current)\n9 requirements across: Product Catalog, Customer Accounts, Shopping Cart, Guest Checkout, Order Processing, Payment Integration (Stripe+PayPal), Promotions & Coupons, Wishlist, Email Notifications.\nKey entities: Product, SKU, Category, Cart, Order, Payment, Customer, Coupon, Promotion, Wishlist.\nKey decisions: guest checkout is must-have; coupon stacking not in scope; single currency USD; tax engine deferred to v2.\nOut of scope: multi-currency, subscriptions, B2B, product reviews, mobile app, coupon stacking."
+    },
+    {
+      "id": "ddd-v1",
+      "type": "domain-model",
+      "version": 1,
+      "status": "approved",
+      "timestamp": "2025-01-13T09:00:00Z",
+      "persona": "domain-expert",
+      "summary": "5 bounded contexts: Catalog (core), Order (core — includes Cart and Promotions aggregates), Payment (supporting — ACL over Stripe/PayPal), Notification (generic — purely event-driven), Identity (generic — open-host auth service).",
+      "keyEntities": ["Product", "SKU", "Cart", "LineItem", "Order", "Promotion", "Coupon", "Payment", "Refund", "NotificationRecord", "Identity", "Profile"],
+      "keyDecisions": [
+        {
+          "decision": "Promotions aggregate lives inside the Order bounded context",
+          "rationale": "Coupon redemption is tightly coupled to cart pricing calculations",
+          "madeBy": "domain-expert",
+          "affectedArtifacts": ["arch-v1"]
+        },
+        {
+          "decision": "Notification context is purely event-driven with no inbound APIs",
+          "rationale": "Clean separation — other contexts publish events, notification reacts. Avoids coupling.",
+          "madeBy": "domain-expert",
+          "affectedArtifacts": ["arch-v1"]
+        },
+        {
+          "decision": "Payment context uses ACL adapters per provider",
+          "rationale": "Isolates the domain from Stripe/PayPal SDK changes; allows adding providers without touching core Order logic",
+          "madeBy": "domain-expert",
+          "affectedArtifacts": ["arch-v1"]
+        }
+      ],
+      "outOfScope": [],
+      "derivedFrom": "req-v2",
+      "supersededBy": null,
+      "artifacts": {
+        "prompt": ".sep/domain-model/v1/prompt.md",
+        "model": ".sep/domain-model/v1/model.json"
+      },
+      "agentContext": "DOMAIN MODEL v1 (APPROVED)\n5 bounded contexts:\n• Catalog (CORE): Product aggregate — SKU, inventory, images. Events: ProductPublished, ProductArchived, StockUpdated, LowStockReached.\n• Order (CORE): Cart aggregate (LineItem, Coupon), Order aggregate (full lifecycle), Promotion aggregate (coupon rules). Key events: OrderPlaced, OrderConfirmed, OrderShipped, OrderDelivered, OrderCancelled, RefundIssued, CouponRedeemed.\n• Payment (SUPPORTING): Payment aggregate with ACL adapters for Stripe/PayPal. Events: PaymentCaptured, PaymentFailed, RefundProcessed.\n• Notification (GENERIC): Purely event-driven — no inbound API. Consumes order and catalog events.\n• Identity (GENERIC): Open-host auth service. Customer registration, OAuth, profile, wishlist.\nContext map: Catalog→Order (open-host), Identity→Order (open-host), Order→Payment (published-language), Order→Notification (published-language), Payment→Order (ACL), Catalog→Notification (published-language)."
+    },
+    {
+      "id": "arch-v1",
+      "type": "architecture",
+      "version": 1,
+      "status": "in_review",
+      "timestamp": "2025-01-14T10:30:00Z",
+      "persona": "architect",
+      "summary": "6 OC cells mapped 1:1 from bounded contexts. Public APIs on Catalog (Products, Search), Order (Orders, Cart), Identity (Auth). Org-internal: Catalog Inventory, Payment. Async events via OC event broker for Order→Payment, Order→Notification, Catalog→Notification flows.",
+      "keyEntities": ["CatalogCell", "OrderCell", "PaymentCell", "NotificationCell", "IdentityCell", "StorefrontCell"],
+      "keyDecisions": [
+        {
+          "decision": "Products API and Search API are public-visibility",
+          "rationale": "Future partner integrations may query catalog directly; rate-limited via API gateway",
+          "madeBy": "architect",
+          "affectedArtifacts": []
+        },
+        {
+          "decision": "Payment cell uses mTLS for org-internal APIs",
+          "rationale": "Extra security layer for payment operations; mTLS verifiable at OC service mesh level",
+          "madeBy": "architect",
+          "affectedArtifacts": []
+        }
+      ],
+      "outOfScope": [],
+      "derivedFrom": "ddd-v1",
+      "supersededBy": null,
+      "artifacts": {
+        "prompt": ".sep/architecture/v1/prompt.md",
+        "architecture": ".sep/architecture/v1/architecture.json"
+      },
+      "agentContext": "ARCHITECTURE v1 (IN REVIEW)\n6 cells:\n• catalog-cell: catalog-service (Go, REST public), search-service (Go, REST public), catalog-indexer (event-handler). Public APIs: /api/v1/products, /api/v1/search. Org-internal: /api/v1/inventory (mTLS).\n• order-cell: order-service (TS, REST public), cart-service (TS, REST public), promotion-service (TS, org-internal). Public APIs: /api/v1/orders, /api/v1/cart.\n• payment-cell: payment-service (Go, org-internal mTLS), stripe-adapter (TS, api-proxy), paypal-adapter (TS, api-proxy).\n• notification-cell: notification-service (TS, event-handler only), template-service (TS, cell-internal).\n• identity-cell: identity-service (TS, REST public /api/v1/auth), profile-service (TS, org-internal).\n• storefront-cell: storefront-web (React SPA), storefront-bff (TS, GraphQL cell-internal).\nAsync events (OC event broker): Order→Payment (OrderPlaced), Order→Notification (order lifecycle), Catalog→Notification (LowStockReached)."
+    }
+  ],
+  "edges": [
+    { "from": "req-v1",  "to": "req-v2",  "type": "supersedes", "note": "Added promotions, guest checkout, wishlist" },
+    { "from": "req-v2",  "to": "ddd-v1",  "type": "derives-from" },
+    { "from": "ddd-v1",  "to": "arch-v1", "type": "derives-from" },
+    { "from": "req-v1",  "to": "ddd-v1",  "type": "informs",     "note": "Core entities carried forward into domain model" }
+  ],
+  "currentApproved": {
+    "requirements":  "req-v2",
+    "domainModel":   "ddd-v1",
+    "architecture":  "arch-v1"
+  }
+}

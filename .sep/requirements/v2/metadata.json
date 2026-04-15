@@ -1,0 +1,20 @@
+{
+  "contextNodeId": "req-v2",
+  "version": 2,
+  "status": "approved",
+  "supersedes": "req-v1",
+  "createdAt": "2025-01-12T10:11:00Z",
+  "approvedAt": "2025-01-12T16:45:00Z",
+  "persona": "business-user",
+  "personaName": "Sarah Chen",
+  "model": "claude-sonnet-4-6",
+  "promptTokens": 498,
+  "completionTokens": 2310,
+  "cacheHit": true,
+  "changes": [
+    "Added req-007: Promotions and Coupon Codes",
+    "Added req-004: Guest Checkout",
+    "Added req-008: Wishlist",
+    "Updated req-003: Cart now supports coupon code application"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "contextNodeId": "arch-v1",
+  "version": 1,
+  "status": "in_review",
+  "createdAt": "2025-01-14T10:30:00Z",
+  "persona": "architect",
+  "personaName": "Priya Nair",
+  "model": "claude-sonnet-4-6",
+  "promptTokens": 4120,
+  "completionTokens": 5640,
+  "cacheHit": true,
+  "derivedFrom": "ddd-v1"
+}

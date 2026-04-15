@@ -1,0 +1,27 @@
+apiVersion: core.choreo.dev/v1
+kind: Component
+metadata:
+  name: payment-service
+  annotations:
+    sep.platform/cell: payment-cell
+    sep.platform/bounded-context: bc-payment
+    sep.platform/aggregate: agg-payment
+spec:
+  type: Service
+  displayName: Payment Service
+  description: Orchestrates charge, capture, and refund flows across providers.
+  build:
+    preset: Go
+    context: cells/payment-cell/payment-service
+  endpoints:
+    - name: payments-api
+      port: 8080
+      type: REST
+      networkVisibility: Organization
+      context: /api/v1/payments
+      # mTLS enforced at mesh level via OC network policy
+  dependencies:
+    - componentRef: stripe-adapter
+      envVarName: STRIPE_ADAPTER_URL
+    - componentRef: paypal-adapter
+      envVarName: PAYPAL_ADAPTER_URL

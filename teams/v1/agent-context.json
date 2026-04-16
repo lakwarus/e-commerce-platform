@@ -1,0 +1,19 @@
+{
+  "stage": "teams",
+  "projectId": "proj-1",
+  "teams": [
+    { "id": "team-catalog", "name": "Catalog Squad", "members": 3 },
+    { "id": "team-checkout", "name": "Checkout Squad", "members": 3 },
+    { "id": "team-payments", "name": "Payments Squad", "members": 2 },
+    { "id": "team-platform", "name": "Platform Squad", "members": 3 },
+    { "id": "team-storefront", "name": "Storefront Squad", "members": 2 }
+  ],
+  "ownership": [
+    { "cellId": "cell-catalog", "teamId": "team-catalog", "ocProjectName": "ecommerce-catalog" },
+    { "cellId": "cell-order", "teamId": "team-checkout", "ocProjectName": "ecommerce-order" },
+    { "cellId": "cell-payment", "teamId": "team-payments", "ocProjectName": "ecommerce-payment" },
+    { "cellId": "cell-notification", "teamId": "team-platform", "ocProjectName": "ecommerce-notification" },
+    { "cellId": "cell-identity", "teamId": "team-platform", "ocProjectName": "ecommerce-identity" },
+    { "cellId": "cell-storefront", "teamId": "team-storefront", "ocProjectName": "ecommerce-storefront" }
+  ]
+}

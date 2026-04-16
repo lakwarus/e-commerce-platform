@@ -1,0 +1,22 @@
+{
+  "stage": "architecture",
+  "projectId": "proj-1",
+  "ocProjectName": "ecommerce-platform",
+  "summary": "5 cells, 12 components, 10 APIs (1 public, 7 org-internal, 2 cell-internal), 8 inter-cell links.",
+  "cells": [
+    { "id": "cell-storefront", "name": "Storefront Cell", "components": ["storefront-web", "storefront-bff"], "publicApis": ["Storefront BFF API"] },
+    { "id": "cell-catalog", "name": "Catalog Cell", "components": ["catalog-service", "search-service", "catalog-indexer"], "orgInternalApis": ["Products API", "Inventory API", "Search API"] },
+    { "id": "cell-order", "name": "Order Cell", "components": ["order-service", "cart-service", "promotion-service"], "orgInternalApis": ["Orders API", "Cart API", "Promotions API"] },
+    { "id": "cell-payment", "name": "Payment Cell", "components": ["payment-service", "stripe-adapter", "paypal-adapter"], "orgInternalApis": ["Payments API"] },
+    { "id": "cell-notification", "name": "Notification Cell", "components": ["notification-service"] }
+  ],
+  "links": [
+    { "consumer": "cell-storefront", "provider": "cell-catalog", "api": "Products API" },
+    { "consumer": "cell-storefront", "provider": "cell-catalog", "api": "Search API" },
+    { "consumer": "cell-storefront", "provider": "cell-order", "api": "Orders API" },
+    { "consumer": "cell-storefront", "provider": "cell-order", "api": "Cart API" },
+    { "consumer": "cell-order", "provider": "cell-payment", "api": "Payments API" },
+    { "consumer": "cell-order", "provider": "cell-notification", "api": "Order Events" }
+  ],
+  "promptHint": "Compact view. For prose read architecture.md and cells/*.md."
+}

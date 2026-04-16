@@ -1,6 +1,0 @@
-{
-  "status": "in_review",
-  "submittedAt": "2025-01-14T10:30:00Z",
-  "submittedBy": "Priya Nair",
-  "reviewNotes": "Under review. Question: should the Identity cell expose a profile-management API publicly or keep it org-internal? Awaiting input from Sarah."
-}

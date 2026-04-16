@@ -1,14 +1,7 @@
 {
-  "contextNodeId": "ddd-v1",
   "version": 1,
   "status": "approved",
-  "createdAt": "2025-01-13T09:00:00Z",
-  "approvedAt": "2025-01-13T17:20:00Z",
-  "persona": "domain-expert",
-  "personaName": "Marcus Reid",
-  "model": "claude-sonnet-4-6",
-  "promptTokens": 2840,
-  "completionTokens": 3920,
-  "cacheHit": true,
-  "derivedFrom": "req-v2"
+  "createdAt": "2026-04-12T10:00:00Z",
+  "createdBy": "Marcus Reid",
+  "notes": "Approved — 5 bounded contexts, clear subdomain classification. Promotions flagged for review but stays in Order for now."
 }

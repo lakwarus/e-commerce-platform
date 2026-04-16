@@ -1,0 +1,26 @@
+{
+  "stage": "domain-model",
+  "projectId": "proj-1",
+  "summary": "5 bounded contexts (2 core, 2 supporting, 1 generic), 8 aggregates, 14 domain events, 6 context-map relationships.",
+  "subdomains": {
+    "core": ["bc-catalog", "bc-order"],
+    "supporting": ["bc-payment", "bc-identity"],
+    "generic": ["bc-notification"]
+  },
+  "boundedContexts": [
+    { "id": "bc-catalog", "name": "Catalog", "aggregates": ["Product", "Inventory"], "exposedEvents": ["ProductPublished", "PriceChanged", "StockReserved", "StockDepleted"] },
+    { "id": "bc-order", "name": "Order", "aggregates": ["Cart", "Order", "Promotion"], "exposedEvents": ["OrderPlaced", "OrderCancelled", "OrderShipped"] },
+    { "id": "bc-payment", "name": "Payment", "aggregates": ["Payment"], "exposedEvents": ["PaymentCaptured", "PaymentFailed", "RefundIssued"] },
+    { "id": "bc-identity", "name": "Identity", "aggregates": ["Customer"], "exposedEvents": ["CustomerRegistered"] },
+    { "id": "bc-notification", "name": "Notification", "aggregates": ["Notification"], "exposedEvents": ["NotificationSent"] }
+  ],
+  "contextMap": [
+    { "upstream": "bc-catalog", "downstream": "bc-order", "type": "published-language" },
+    { "upstream": "bc-order", "downstream": "bc-payment", "type": "partnership" },
+    { "upstream": "bc-payment", "downstream": "bc-order", "type": "anti-corruption-layer" },
+    { "upstream": "bc-order", "downstream": "bc-notification", "type": "open-host" },
+    { "upstream": "bc-catalog", "downstream": "bc-notification", "type": "open-host" },
+    { "upstream": "bc-identity", "downstream": "bc-order", "type": "conformist" }
+  ],
+  "promptHint": "Compact view. For prose read model.md and bounded-contexts/*.md."
+}

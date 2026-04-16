@@ -1,0 +1,7 @@
+# CODEOWNERS — auto-generated from Teams & Ownership stage
+cells/catalog-cell/       @lakwarus/team-catalog
+cells/order-cell/         @lakwarus/team-checkout
+cells/payment-cell/       @lakwarus/team-payments
+cells/notification-cell/  @lakwarus/team-platform
+cells/identity-cell/      @lakwarus/team-platform
+cells/storefront-cell/    @lakwarus/team-storefront

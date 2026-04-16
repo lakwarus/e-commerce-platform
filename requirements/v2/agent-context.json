@@ -1,0 +1,12 @@
+{
+  "stage": "requirements",
+  "projectId": "proj-1",
+  "summary": "Build a scalable e-commerce platform supporting product catalog, order processing, and payment integrations.",
+  "requirementCount": 3,
+  "requirements": [
+    { "id": "req-1", "title": "Product Catalog Management", "priority": "must-have" },
+    { "id": "req-2", "title": "Order Processing", "priority": "must-have" },
+    { "id": "req-3", "title": "Payment Integration", "priority": "must-have" }
+  ],
+  "promptHint": "Use this file for a compact view. Read spec.md for prose."
+}
